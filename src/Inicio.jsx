@@ -1,7 +1,91 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import {
+  FaSearch,
+  FaShoppingCart,
+  FaUserCircle,
+  FaSignOutAlt,
+  FaSignInAlt,
+  FaChevronDown,
+  FaBoxes,
+  FaChartBar,
+  FaFacebookF,
+  FaInstagram,
+  FaWhatsapp,
+  FaTiktok,
+  FaEnvelope,
+  FaClipboardList,
+  FaPhoneAlt,
+  FaRunning,
+  FaHardHat,
+  FaTruck,
+  FaMapMarkerAlt,
+  FaClock,
+  FaPlus,
+  FaMinus,
+  FaUsers,
+  FaHandshake,
+  FaStar,
+  FaTshirt,
+  FaQuestionCircle,
+  FaShieldAlt,
+  FaMedal,
+} from 'react-icons/fa';
 import './Estilos.css';
+const preguntasFrecuentes = [
+  {
+    pregunta: '¿Hacen envíos a todo el país?',
+    respuesta:
+      'Sí, enviamos a las principales ciudades de Bolivia. El costo y el tiempo dependen de tu ubicación y se confirman al finalizar la compra.',
+  },
+  {
+    pregunta: '¿Qué formas de pago aceptan?',
+    respuesta:
+      'Aceptamos transferencia bancaria, pago por QR y efectivo contra entrega en zonas habilitadas.',
+  },
+  {
+    pregunta: '¿Puedo cambiar una prenda si no me queda?',
+    respuesta:
+      'Sí. Tienes 7 días desde la entrega para solicitar un cambio de talla, siempre que la prenda no esté usada y conserve su etiqueta.',
+  },
+  {
+    pregunta: '¿Cómo uso un cupón de descuento?',
+    respuesta:
+      'En tu carrito escribe el código en el campo "Código de cupón" y pulsa Aplicar. Por ejemplo, prueba con SVR10.',
+  },
+  {
+    pregunta: '¿Hacen pedidos al por mayor para empresas?',
+    respuesta:
+      'Sí, ofrecemos precios especiales en uniformes y ropa de trabajo para empresas. Escríbenos por WhatsApp para cotizar.',
+  },
+];
+// Pon aquí la ruta de tu foto, por ejemplo '/sobrenosotros.jpg'.
+// Si la dejas vacía, se muestra un icono en su lugar.
+const imagenSobreNosotros = '../public/icono.jpg';
+const valoresSVR = [
+  {
+    titulo: 'Calidad',
+    texto: 'Telas resistentes y costuras reforzadas, pensadas para durar.',
+    icono: <FaMedal />,
+  },
+  {
+    titulo: 'Compromiso',
+    texto: 'Atención cercana antes, durante y después de tu compra.',
+    icono: <FaHandshake />,
+  },
+  {
+    titulo: 'Variedad',
+    texto: 'Desde la cancha hasta la obra, tenemos lo que necesitas.',
+    icono: <FaTshirt />,
+  },
+];
 
-export default function Inicio({ usuario, alCerrarSesion }) {
+const cifrasSVR = [
+  { numero: '+500', texto: 'Clientes felices' },
+  { numero: '+100', texto: 'Productos' },
+  { numero: '5', texto: 'Años de experiencia' },
+];
+export default function Inicio({ usuario, alCerrarSesion, cantidadCarrito }) {
   const [busqueda, setBusqueda] = useState('');
   const [catalogoAbierto, setCatalogoAbierto] = useState(false);
 
@@ -12,142 +96,368 @@ export default function Inicio({ usuario, alCerrarSesion }) {
     evento.preventDefault();
     console.log('Buscando prenda:', busqueda);
   };
+  const [preguntaAbierta, setPreguntaAbierta] = useState(null);
+
+  const alternarPregunta = (posicion) => {
+    setPreguntaAbierta(preguntaAbierta === posicion ? null : posicion);
+  };
 
   return (
     <>
-      <nav className="navegacion-principal">
-        {/* SECCIÓN SUPERIOR: LOGO, BÚSQUEDA E ÍCONOS */}
-        <div className="contenedor-navegacion">
-          
-          {/* LOGO SVR */}
-          <a href="#" className="logo-marca">
-            SVR <span>SPORT & WORK</span>
-          </a>
+      {/* ================= BARRA DE NAVEGACIÓN ================= */}
+      <nav className="inicio-navegacion">
+        <div className="inicio-navegacion-superior">
+          {/* LOGO */}
+          <Link to="/" className="inicio-logo">
+            SVR <span>SPORT &amp; WORK</span>
+          </Link>
 
-          {/* BARRA DE BÚSQUEDA */}
-          <form onSubmit={manejarBusqueda} className="contenedor-busqueda">
-            <input 
-              type="text" 
-              placeholder="Buscar en ropa deportiva o de trabajo..." 
+          {/* BÚSQUEDA */}
+          <form onSubmit={manejarBusqueda} className="inicio-busqueda">
+            <input
+              type="text"
+              placeholder="Buscar en ropa deportiva o de trabajo..."
               value={busqueda}
-              onChange={(e) => setBusqueda(e.target.value)}
-              className="campo-busqueda"
+              onChange={(evento) => setBusqueda(evento.target.value)}
             />
-            <button type="submit" className="boton-busqueda">
-              🔍
+            <button type="submit" title="Buscar">
+              <FaSearch />
             </button>
           </form>
 
-          {/* SECCIÓN DERECHA DE USUARIOS */}
-          <div className="contenedor-iconos">
+          {/* USUARIO */}
+          <div className="inicio-zona-usuario">
             {usuario ? (
-              <div className="bloque-usuario">
-                <span className="texto-usuario">👤 {usuario.nombre}</span>
-                <button onClick={alCerrarSesion} className="boton-salir" title="Cerrar Sesión">
-                  Salir
+              <>
+                <span className="inicio-nombre-usuario">
+                  <FaUserCircle /> {usuario.nombre}
+                </span>
+                <button
+                  type="button"
+                  className="inicio-boton-salir"
+                  onClick={alCerrarSesion}
+                  title="Cerrar sesión"
+                >
+                  <FaSignOutAlt /> Salir
                 </button>
-              </div>
+              </>
             ) : (
-              <a href="#login" className="boton-icono" title="Ingresar / Mi Cuenta">
-                👤
-              </a>
+              <Link to="/login" className="inicio-boton-ingresar">
+                <FaSignInAlt /> Iniciar sesión
+              </Link>
             )}
           </div>
-
         </div>
 
-        {/* SECCIÓN INFERIOR: LOS 5 MENÚS PRINCIPALES */}
-        <div className="barra-categorias">
-          
-          {/* 1. MENÚ INICIO / CATÁLOGO (con submenús para ropa deportiva y de trabajo) */}
-          <div 
-            className="elemento-menu"
+        {/* MENÚS */}
+        <div className="inicio-barra-menu">
+          {/* Catálogo con submenú */}
+          <div
+            className="inicio-elemento-menu"
             onMouseEnter={() => setCatalogoAbierto(true)}
             onMouseLeave={() => setCatalogoAbierto(false)}
           >
-            <span className="enlace-categoria">
-              Catálogo ▾
-            </span>
-
+          <Link to="/catalogo" className="inicio-enlace-menu">
+            Catálogo <FaChevronDown className="inicio-flecha" />
+          </Link>
             {catalogoAbierto && (
-              <div className="menu-desplegable">
-                <div className="titulo-desplegable">Ropa Deportiva</div>
-                <a href="#futbol" className="opcion-desplegable">Fútbol & Running</a>
-                <a href="#gym" className="opcion-desplegable">Gimnasio & Training</a>
-                <a href="#calzado" className="opcion-desplegable">Calzado Deportivo</a>
-                
-                <div className="divisor-desplegable"></div>
-                
-                <div className="titulo-desplegable">Ropa de Trabajo</div>
-                <a href="#overoles" className="opcion-desplegable">Overoles & Uniformes</a>
-                <a href="#seguridad" className="opcion-desplegable">Chalecos & Botas</a>
+              <div className="inicio-desplegable">
+                <div className="inicio-titulo-desplegable">Ropa Deportiva</div>
+                <Link to="/catalogo?cat=Ropa Deportiva&sub=futbol">Fútbol &amp; Running</Link>
+                <Link to="/catalogo?cat=Ropa Deportiva&sub=gym">Gimnasio &amp; Training</Link>
+                <Link to="/catalogo?cat=Ropa Deportiva&sub=calzado">Calzado Deportivo</Link>
+
+                <div className="inicio-divisor"></div>
+
+                <div className="inicio-titulo-desplegable">Ropa de Trabajo</div>
+                <Link to="/catalogo?cat=Ropa de Trabajo&sub=overoles">Overoles &amp; Uniformes</Link>
+                <Link to="/catalogo?cat=Ropa de Trabajo&sub=seguridad">Chalecos &amp; Botas</Link>
               </div>
             )}
           </div>
 
-          {/* 2. MENÚ MI CARRITO */}
-          <div className="elemento-menu">
-            <a href="#carrito" className="enlace-categoria">
-              Mi Carrito <span className="contador-carrito">0</span>
-            </a>
-          </div>
+          {/* Mi carrito */}
+          <Link to="/carrito" className="inicio-enlace-menu">
+            <FaShoppingCart /> Mi Carrito
+            <span className="inicio-contador">{cantidadCarrito}</span>
+          </Link>
 
-          {/* 3. MENÚ INVENTARIO (Solo Administrador) */}
+          {/* Solo administrador */}
           {esAdministrador && (
-            <div className="elemento-menu">
-              <a href="#inventario" className="enlace-categoria enlace-administrador">
-                Inventario
-              </a>
-            </div>
+            <a href="#inventario" className="inicio-enlace-menu inicio-enlace-admin">
+              <FaBoxes /> Inventario
+            </a>
           )}
 
-          {/* 4. MENÚ REPORTES & REGISTROS (Solo Administrador) */}
           {esAdministrador && (
-            <div className="elemento-menu">
-              <a href="#reportes" className="enlace-categoria enlace-administrador">
-                Reportes & Registros
-              </a>
-            </div>
+            <a href="#reportes" className="inicio-enlace-menu inicio-enlace-admin">
+              <FaChartBar /> Reportes &amp; Registros
+            </a>
+          )}
+          {esAdministrador && (
+            <Link to="/bitacora" className="inicio-enlace-menu inicio-enlace-admin">
+              <FaClipboardList /> Bitácora
+            </Link>
           )}
 
-          {/* 5. MENÚ MI CUENTA / AUTENTICACIÓN */}
-          <div className="elemento-menu">
-            <a href="#login" className="enlace-categoria">
-              Mi Cuenta
+          {/* Mi cuenta */}
+          {usuario ? (
+            <a href="#cuenta" className="inicio-enlace-menu">
+              <FaUserCircle /> Mi Cuenta
             </a>
-          </div>
-
+          ) : (
+            <Link to="/login" className="inicio-enlace-menu">
+              <FaUserCircle /> Mi Cuenta
+            </Link>
+          )}
         </div>
       </nav>
 
-      {/* PIE DE PÁGINA (FOOTER) */}
-      <footer className="pie-pagina pt-5 pb-3">
-        <div className="contenedor-pie">
-          <div className="fila-pie gy-4">
-            <div className="columna-pie">
-              <h4 className="fw-bold logo-pie">SVR</h4>
-              <p className="texto-pie">
-                Te traemos lo mejor en ropa deportiva y de trabajo, con calidad y estilo para cada ocasión.
-              </p>
-            </div>
+      {/* ================= PORTADA ================= */}
+      <header className="inicio-portada">
+        <div className="inicio-portada-contenido">
+          <p className="inicio-etiqueta">BIENVENIDOS/AS A NUESTRA TIENDA</p>
+          <h1>
+            Rendimiento para tu <span>entrenamiento</span> y resistencia para tu{' '}
+            <span>trabajo</span>
+          </h1>
+          <p className="inicio-portada-texto">
+            Aqui encontraras ropa para ir a tu trabajo y para actividades fisicas , donde nostros pensamos en tu comodidad.
+          </p>
+          <div className="inicio-portada-botones">
+            <Link to="/catalogo" className="inicio-boton-principal">Ver catálogo</Link>
+            <Link to="/catalogo?cat=Ropa de Trabajo" className="inicio-boton-secundario">Ropa de trabajo</Link>
+          </div>
+        </div>
+      </header>
+      {/* ================= SOBRE NOSOTROS ================= */}
+      <section className="inicio-nosotros">
+        <div className="inicio-nosotros-contenido">
+          <div className="inicio-nosotros-imagen">
+            {imagenSobreNosotros ? (
+              <img src={imagenSobreNosotros} alt="Equipo de SVR Sport & Work" />
+            ) : (
+              <div className="inicio-nosotros-icono">
+                <FaUsers />
+              </div>
+            )}
+          </div>
 
-            <div className="columna-pie">
-              <h5 className="titulo-pie">Contacto</h5>
-              <p className="texto-pie mb-1">tiendavirtual517@gmail.com</p>
-              <p className="texto-pie mb-3">+591 74026303</p>
-              <div className="iconos-sociales">
-                <a href="#"><i className="bi bi-facebook"></i></a>
-                <a href="#"><i className="bi bi-instagram"></i></a>
-                <a href="#"><i className="bi bi-whatsapp"></i></a>
+          <div className="inicio-nosotros-texto">
+            <p className="inicio-etiqueta">SOBRE NOSOTROS</p>
+            <h2>Vestimos tu esfuerzo, en la cancha y en el trabajo</h2>
+            <p>
+              SVR Sport &amp; Work nació con una idea simple: que todas las personas
+              puedan encontrar ropa de calidad, ya sea para entrenar o para su jornada
+              laboral. Combinamos comodidad, resistencia y buen precio para que rindas
+              al máximo cada día.
+            </p>
+            <p>
+              Hoy trabajamos con deportistas, equipos y empresas, ofreciendo prendas
+              deportivas, uniformes y equipo de seguridad con atención personalizada.
+            </p>
+
+            <div className="inicio-cifras">
+              {cifrasSVR.map((cifra) => (
+                <div key={cifra.texto} className="inicio-cifra">
+                  <strong>{cifra.numero}</strong>
+                  <span>{cifra.texto}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="inicio-valores">
+          {valoresSVR.map((valor) => (
+            <div key={valor.titulo} className="inicio-valor">
+              <div className="inicio-valor-icono">{valor.icono}</div>
+              <h3>{valor.titulo}</h3>
+              <p>{valor.texto}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+      {/* ================= PREGUNTAS FRECUENTES ================= */}
+      <section className="inicio-faq">
+        <h2 className="inicio-titulo-seccion">
+          <FaQuestionCircle className="inicio-faq-icono-titulo" /> Preguntas frecuentes
+        </h2>
+
+        <div className="inicio-faq-lista">
+          {preguntasFrecuentes.map((item, posicion) => (
+            <div
+              key={item.pregunta}
+              className={
+                preguntaAbierta === posicion
+                  ? 'inicio-faq-item inicio-faq-abierto'
+                  : 'inicio-faq-item'
+              }
+            >
+              <button
+                type="button"
+                className="inicio-faq-pregunta"
+                onClick={() => alternarPregunta(posicion)}
+              >
+                <span>{item.pregunta}</span>
+                {preguntaAbierta === posicion ? <FaMinus /> : <FaPlus />}
+              </button>
+
+              {preguntaAbierta === posicion && (
+                <p className="inicio-faq-respuesta">{item.respuesta}</p>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ================= CONTACTO Y UBICACIÓN ================= */}
+      <section className="inicio-contacto">
+        <h2 className="inicio-titulo-seccion inicio-titulo-claro">Visítanos o escríbenos</h2>
+
+        <div className="inicio-contacto-rejilla">
+          <div className="inicio-contacto-datos">
+            <div className="inicio-contacto-fila">
+              <FaMapMarkerAlt />
+              <div>
+                <h4>Dirección</h4>
+                <p>Av. Camacho #1234, Zona Central, La Paz, Bolivia</p>
               </div>
             </div>
+
+            <div className="inicio-contacto-fila">
+              <FaClock />
+              <div>
+                <h4>Horarios de atención</h4>
+                <p>Lunes a viernes: 9:00 a 19:00</p>
+                <p>Sábados: 9:00 a 14:00</p>
+              </div>
+            </div>
+
+            <div className="inicio-contacto-fila">
+              <FaPhoneAlt />
+              <div>
+                <h4>Teléfono</h4>
+                <p>+591 74026303</p>
+              </div>
+            </div>
+
+            <div className="inicio-contacto-fila">
+              <FaEnvelope />
+              <div>
+                <h4>Correo</h4>
+                <p>tiendavirtual517@gmail.com</p>
+              </div>
+            </div>
+
+            <a
+              href="https://wa.me/59174026303?text=Hola%20SVR%2C%20quisiera%20más%20información"
+              target="_blank"
+              rel="noreferrer"
+              className="inicio-boton-whatsapp"
+            >
+              <FaWhatsapp /> Escribir por WhatsApp
+            </a>
           </div>
 
-          <hr className="linea-pie my-4" />
-
-          <div className="texto-centro derechos-pie">
-            <small>© 2026 | Elaborado por: Melany Jhosel Pablo Mamani</small>
+          <div className="inicio-mapa">
+            <iframe
+              title="Ubicación de SVR Sport & Work"
+              src="https://www.google.com/maps?q=Av.+Camacho,+La+Paz,+Bolivia&output=embed"
+              loading="lazy"
+              allowFullScreen
+            ></iframe>
           </div>
+        </div>
+      </section>
+      {/* ================= CATEGORÍAS ================= */}
+      <section className="inicio-seccion">
+        <h2 className="inicio-titulo-seccion">Compra por categoría</h2>
+
+        <div className="inicio-rejilla-categorias">
+          <Link to="/catalogo?cat=Ropa%20Deportiva" className="inicio-tarjeta-categoria">
+            <FaRunning className="inicio-icono-categoria" />
+            <h3>Ropa Deportiva</h3>
+            <p>Fútbol, running, gimnasio y calzado deportivo.</p>
+          </Link>
+
+          <Link to="/catalogo?cat=Ropa%20de%20Trabajo" className="inicio-tarjeta-categoria">
+            <FaHardHat className="inicio-icono-categoria" />
+            <h3>Ropa de Trabajo</h3>
+            <p>Overoles, uniformes, chalecos y botas de seguridad.</p>
+          </Link>
+        </div>
+      </section>
+
+      {/* ================= BENEFICIOS ================= */}
+      <section className="inicio-beneficios">
+        <div className="inicio-beneficio">
+          <FaTruck />
+          <div>
+            <h4>Envíos rápidos</h4>
+            <p>Recibe tu pedido donde estés.</p>
+          </div>
+        </div>
+        <div className="inicio-beneficio">
+          <FaShieldAlt />
+          <div>
+            <h4>Compra segura</h4>
+            <p>Tus datos siempre protegidos.</p>
+          </div>
+        </div>
+        <div className="inicio-beneficio">
+          <FaMedal />
+          <div>
+            <h4>Calidad garantizada</h4>
+            <p>Prendas pensadas para durar.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* ================= FOOTER ================= */}
+      <footer className="inicio-pie">
+        <div className="inicio-pie-contenido">
+          <div className="inicio-pie-columna">
+            <h4 className="inicio-pie-logo">
+              SVR <span>SPORT &amp; WORK</span>
+            </h4>
+            <p>
+              Te traemos lo mejor en ropa deportiva y de trabajo, con calidad y estilo
+              para cada ocasión.
+            </p>
+          </div>
+
+          <div className="inicio-pie-columna">
+            <h5>Contacto</h5>
+            <p>
+              <FaEnvelope /> tiendavirtual517@gmail.com
+            </p>
+            <p>
+              <FaPhoneAlt /> +591 74026303
+            </p>
+          </div>
+
+          <div className="inicio-pie-columna">
+            <h5>Síguenos</h5>
+            <div className="inicio-redes">
+              <a href="#" title="Facebook">
+                <FaFacebookF />
+              </a>
+              <a href="#" title="Instagram">
+                <FaInstagram />
+              </a>
+              <a href="#" title="WhatsApp">
+                <FaWhatsapp />
+              </a>
+              <a href="#" title="TikTok">
+                <FaTiktok />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div className="inicio-pie-derechos">
+          <small>© 2026 | Elaborado por: Melany Jhosel Pablo Mamani</small>
         </div>
       </footer>
     </>
