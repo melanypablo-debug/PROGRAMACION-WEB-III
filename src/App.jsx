@@ -10,6 +10,14 @@ import RutaProtegida from './RutaProtegida.jsx';
 import { usuariosPrueba } from './datosPrueba.js';
 import Catalogo from './Catalogo.jsx';
 import Subcategoria from './Subcategoria.jsx';
+import { Navigate, Route, Routes } from 'react-router-dom';
+import Layout from './components/Layout';
+import Resumen from './pages/Resumen';
+import Productos from './pages/Productos';
+import Movimientos from './pages/Movimientos';
+import Alertas from './pages/Alertas';
+import Proveedores from './pages/Proveedores';
+import OrdenesCompra from './pages/OrdenesCompra';
 
 const TIEMPO_BLOQUEO_MS = 60 * 1000; // 1 minuto
 
@@ -120,23 +128,23 @@ export default function App() {
     <BrowserRouter>
       <Routes>
         <Route
-        path="/catalogo/:sub"
-        element={
+          path="/catalogo/:sub"
+          element={
             <Subcategoria
-            alAgregar={agregarAlCarrito}
-            cantidadCarrito={cantidadCarrito}
+              alAgregar={agregarAlCarrito}
+              cantidadCarrito={cantidadCarrito}
             />
-        }
+          }
         />
         <Route
-        path="/catalogo"
-        element={
+          path="/catalogo"
+          element={
             <Catalogo
-            carrito={carrito}
-            alAgregar={agregarAlCarrito}
-            cantidadCarrito={cantidadCarrito}
+              carrito={carrito}
+              alAgregar={agregarAlCarrito}
+              cantidadCarrito={cantidadCarrito}
             />
-        }
+          }
         />
         <Route
           path="/"
@@ -195,6 +203,15 @@ export default function App() {
             </RutaProtegida>
           }
         />
+        <Route element={<Layout />}>
+          <Route path="/resumen" element={<Resumen />} />
+          <Route path="/productos" element={<Productos />} />
+          <Route path="/movimientos" element={<Movimientos />} />
+          <Route path="/alertas" element={<Alertas />} />
+          <Route path="/proveedores" element={<Proveedores />} />
+          <Route path="/ordenes-compra" element={<OrdenesCompra />} />
+        </Route>
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
   );
